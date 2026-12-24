@@ -1,7 +1,7 @@
 @import url('https://googleapis.com');
 
 @font-face {
-    font-family: 'Prosto';
+    font-family: 'Prosto One';
     src: url('fonts/Prosto.ttf') format('truetype');
     font-weight: 400;
     font-display: swap;
@@ -24,7 +24,7 @@
     --accent-hover: #DFB048;
     --border-dark: rgba(31, 31, 27, 0.25);
     --border-light: rgba(31, 31, 27, 0.12);
-    --font-display: 'Prosto', sans-serif;
+    --font-display: 'Prosto One', sans-serif;
     --font-sans: 'Gearz', sans-serif;
     --font-tech: 'Gearz', sans-serif;
     --container: 1380px;
