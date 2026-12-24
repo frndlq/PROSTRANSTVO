@@ -2,11 +2,12 @@
 
 @font-face {
   font-family: 'Prosto One';
-  src: url('fonts/Prosto.ttf') format('truetype');
+  src: url('fonts/ProstoOne-Regular.ttf') format('truetype');
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Prosto+One&display=swap');
 
 @font-face {
   font-family: 'Gearz';
@@ -15,7 +16,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 
 :root {
     --bg-page: #FAF9F5;
