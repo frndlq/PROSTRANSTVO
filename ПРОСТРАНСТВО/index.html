@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПРОСТРАНСТВО — Салон отделочных материалов (Учебный прототип)</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stub-box {
+      width: 100%;
+      height: 100%;
+      background: #EAE6DD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-family: var(--font-tech);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .stub-box--dark {
+      background: #2A2924;
+      color: rgba(250, 249, 245, 0.55);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="custom-cursor-box" id="cursorBox"></div>
+
+  <header class="site-header hidden-top" id="siteHeader">
+    <div class="container header-inner">
+      <div class="brand-logo" onclick="switchView('home')">
+        <img src="img/logo.svg" alt="ПРОСТРАНСТВО">
+      </div>
+
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button type="button" class="nav-btn" data-target="catalog" onclick="switchView('catalog', 'all')">
+              <span>Каталог</span>
+              <span class="nav-chevron">⌄</span>
+            </button>
+            <div class="mega-dropdown">
+              <a href="javascript:void(0)" class="mega-link" onclick="switchView('catalog', 'plitka')">Плитка и
+                керамогранит <span>20</span></a>
+              <a href="javascript:void(0)" class="mega-link" onclick="switchView('catalog', 'oboi')">Дизайнерские обои
+                <span>20</span></a>
+              <a href="javascript:void(0)" class="mega-link" onclick="switchView('catalog', 'kvarcvinil')">Кварцвинил
+                SPC <span>20</span></a>
+              <a href="javascript:void(0)" class="mega-link" onclick="switchView('catalog', 'laminat')">Ламинат
+                <span>20</span></a>
+              <a href="javascript:void(0)" class="mega-link" onclick="switchView('catalog', 'himiya')">Подложка и химия
+                <span>20</span></a>
+            </div>
+          </li>
+          <li class="nav-item"><button type="button" class="nav-btn" data-target="projects"
+              onclick="switchView('projects')">Проекты</button></li>
+          <li class="nav-item"><button type="button" class="nav-btn" data-target="novelties"
+              onclick="switchView('novelties')">Новинки</button></li>
+          <li class="nav-item"><button type="button" class="nav-btn" data-target="promos"
+              onclick="switchView('promos')">Акции</button></li>
+          <li class="nav-item"><button type="button" class="nav-btn" data-target="news"
+              onclick="switchView('news')">Новости</button></li>
+          <li class="nav-item"><button type="button" class="nav-btn" data-target="about" onclick="switchView('about')">О
+              компании</button></li>
+          <li class="nav-item"><button type="button" class="nav-btn" data-target="contacts"
+              onclick="switchView('contacts')">Контакты</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+79185882086" class="header-phone">+7 (918) 588-20-86</a>
+        <button type="button" class="cart-btn" onclick="toggleCart(true)">
+          <span>Корзина</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Меню" onclick="toggleMobileMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div>
+      <ul class="mobile-nav-list">
+        <li>
+          <button type="button" class="mobile-nav-link" onclick="mobileNav('catalog', 'all')">Каталог материалов
+            <span>→</span></button>
+          <div class="mobile-sub-links">
+            <a href="javascript:void(0)" onclick="mobileNav('catalog', 'plitka')">Плитка и керамогранит</a>
+            <a href="javascript:void(0)" onclick="mobileNav('catalog', 'oboi')">Дизайнерские обои</a>
+            <a href="javascript:void(0)" onclick="mobileNav('catalog', 'kvarcvinil')">Кварцвинил SPC</a>
+            <a href="javascript:void(0)" onclick="mobileNav('catalog', 'laminat')">Ламинат</a>
+            <a href="javascript:void(0)" onclick="mobileNav('catalog', 'himiya')">Подложка и химия</a>
+          </div>
+        </li>
+        <li><button type="button" class="mobile-nav-link" onclick="mobileNav('projects')">Проекты
+            <span>→</span></button></li>
+        <li><button type="button" class="mobile-nav-link" onclick="mobileNav('novelties')">Новинки
+            <span>→</span></button></li>
+        <li><button type="button" class="mobile-nav-link" onclick="mobileNav('promos')">Акции <span>→</span></button>
+        </li>
+        <li><button type="button" class="mobile-nav-link" onclick="mobileNav('news')">Новости <span>→</span></button>
+        </li>
+        <li><button type="button" class="mobile-nav-link" onclick="mobileNav('about')">О компании
+            <span>→</span></button></li>
+        <li><button type="button" class="mobile-nav-link" onclick="mobileNav('contacts')">Контакты
+            <span>→</span></button></li>
+      </ul>
+    </div>
+    <div class="mobile-menu-footer">
+      <a href="tel:+79185882086" style="font-family:var(--font-display); font-size:20px;">+7 (918) 588-20-86</a>
+      <span style="font-size:13px; color:var(--text-muted);">г. Ростов-на-Дону, просп. Сиверса, 23 • 10:00–19:00</span>
+    </div>
+  </div>
+  <section id="view-home" class="view-section active">
+    <div class="hero-screen">
+      <div class="hero-bg">
+        <img src="img/showroom.png" alt="Шоурум ПРОСТРАНСТВО в Ростове-на-Дону">
+      </div>
+
+
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-kicker">Ростов-на-Дону • просп. Сиверса, 23</span>
+          <h1 class="hero-title">Характер вашего<br>пространства</h1>
+          <p class="hero-lead">Керамогранит, дизайнерские обои, кварцвинил и ламинат от ведущих фабрик. Подберём
+            материалы под проект, рассчитаем точный объём и доставим на объект.</p>
+          <div class="hero-btns">
+            <button type="button" class="btn btn-accent" onclick="switchView('catalog', 'all')">Открыть каталог</button>
+            <button type="button" class="btn btn-glass" onclick="switchView('projects')">Готовые проекты</button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">1 200+</div>
+            <div class="stat-label">позиций в шоуруме и на складе</div>
+          </div>
+          <div>
+            <div class="stat-num">10%</div>
+            <div class="stat-label">точный расчёт запаса на подрезку</div>
+          </div>
+          <div>
+            <div class="stat-num">35+</div>
+            <div class="stat-label">фабрик Европы и России</div>
+          </div>
+          <div>
+            <div class="stat-num">1 день</div>
+            <div class="stat-label">отгрузка складских коллекций</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker-bar" id="tickerBar">
+      <div class="ticker-track" id="brandsTickerTrack"></div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Ассортимент салона</span>
+            <h2>Разделы каталога</h2>
+            <p class="section-desc">Нажмите на нужную категорию, чтобы открыть каталог с фильтрами по брендам и
+              калькулятором расхода.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('catalog', 'all')">Весь
+            ассортимент</button>
+        </div>
+
+        <div class="bento-grid reveal">
+          <div class="bento-card" onclick="switchView('catalog', 'plitka')">
+            <div class="bento-content">
+              <div class="bento-meta">20 ПОЗИЦИЙ В МАКЕТЕ • МЕСТО ДЛЯ ФОТО КАТЕГОРИИ</div>
+              <h3>Плитка и керамогранит</h3>
+            </div>
+          </div>
+          <div class="bento-card" onclick="switchView('catalog', 'oboi')">
+            <div class="bento-content">
+              <div class="bento-meta">20 ПОЗИЦИЙ В МАКЕТЕ • МЕСТО ДЛЯ ФОТО КАТЕГОРИИ</div>
+              <h3>Дизайнерские обои</h3>
+            </div>
+          </div>
+          <div class="bento-card" onclick="switchView('catalog', 'kvarcvinil')">
+            <div class="bento-content">
+              <div class="bento-meta">20 ПОЗИЦИЙ В МАКЕТЕ • МЕСТО ДЛЯ ФОТО КАТЕГОРИИ</div>
+              <h3>Кварцвинил</h3>
+            </div>
+          </div>
+          <div class="bento-card" onclick="switchView('catalog', 'laminat')">
+            <div class="bento-content">
+              <div class="bento-meta">20 ПОЗИЦИЙ В МАКЕТЕ • МЕСТО ДЛЯ ФОТО КАТЕГОРИИ</div>
+              <h3>Ламинат</h3>
+            </div>
+          </div>
+          <div class="bento-card" onclick="switchView('catalog', 'himiya')">
+            <div class="bento-content">
+              <div class="bento-meta">20 ПОЗИЦИЙ В МАКЕТЕ • МЕСТО ДЛЯ ФОТО КАТЕГОРИИ</div>
+              <h3>Подложка и химия</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Демонстрационная витрина</span>
+            <h2>Популярные позиции</h2>
+            <p class="section-desc">Типовые карточки-плейсхолдеры для проверки модульной сетки каталога на этапе
+              разработки.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('catalog', 'all')">Смотреть весь
+            каталог</button>
+        </div>
+        <div class="featured-tabs reveal" id="featuredTabs">
+          <button type="button" class="f-tab active" onclick="renderFeatured('all', this)">Все категории</button>
+          <button type="button" class="f-tab" onclick="renderFeatured('plitka', this)">Керамогранит</button>
+          <button type="button" class="f-tab" onclick="renderFeatured('oboi', this)">Обои</button>
+          <button type="button" class="f-tab" onclick="renderFeatured('laminat', this)">Напольные покрытия</button>
+        </div>
+        <div class="prod-grid prod-grid-4 reveal" id="homeFeaturedGrid"></div>
+      </div>
+    </section>
+  </section>
+  <section id="view-catalog" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> /
+          <span>Каталог материалов</span>
+        </div>
+        <h1>Каталог материалов</h1>
+        <div class="chips-bar" id="categoryChips">
+          <button type="button" class="chip active" data-cat="all" onclick="filterByCat('all')">Все материалы
+            (100)</button>
+          <button type="button" class="chip" data-cat="plitka" onclick="filterByCat('plitka')">Плитка и керамогранит
+            (20)</button>
+          <button type="button" class="chip" data-cat="oboi" onclick="filterByCat('oboi')">Обои (20)</button>
+          <button type="button" class="chip" data-cat="laminat" onclick="filterByCat('laminat')">Ламинат (20)</button>
+          <button type="button" class="chip" data-cat="kvarcvinil" onclick="filterByCat('kvarcvinil')">Кварцвинил
+            (20)</button>
+          <button type="button" class="chip" data-cat="himiya" onclick="filterByCat('himiya')">Подложка и химия
+            (20)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container catalog-layout">
+      <aside class="filter-panel">
+        <div class="filter-group">
+          <div class="filter-title">Поиск</div>
+          <input type="text" id="searchInput" class="input-field" placeholder="Название или артикул"
+            oninput="renderCatalog()">
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">
+            <span>Бренды</span>
+            <span style="font-family:var(--font-tech); font-size:11px; color:var(--text-muted); cursor:pointer;"
+              onclick="resetBrands()">СБРОСИТЬ</span>
+          </div>
+          <div class="brand-filter-scroll" id="brandFilterList"></div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Наличие</div>
+          <label class="filter-label"><input type="checkbox" id="stockOnly" onchange="renderCatalog()"> Только в
+            наличии</label>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Сортировка</div>
+          <select id="sortSelect" class="input-field" onchange="renderCatalog()">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+          </select>
+        </div>
+      </aside>
+
+      <div>
+        <div style="margin-bottom:20px; font-family:var(--font-tech); font-size:13px; color:var(--text-muted);"
+          id="catalogCounter"></div>
+        <div class="prod-grid" id="catalogGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-projects" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> /
+          <span>Проекты</span>
+        </div>
+        <h1>Реализованные проекты и подборки</h1>
+        <p class="section-desc">Демонстрационные карточки-шаблоны для раздела портфолио. Фотографии и описания объектов
+          добавляются после согласования макета.</p>
+      </div>
+    </div>
+    <div class="container projects-list">
+      <article class="project-row">
+        <div class="project-row__img">
+          <div class="stub-box">Место для фотографии проекта №1<br>(Соотношение сторон 16:10 • Шаблон)</div>
+        </div>
+        <div class="project-row__body">
+          <span class="section-kicker">МАКЕТ КАРТОЧКИ №01 • ПОРТФОЛИО САЛОНА</span>
+          <h2 style="margin-bottom:16px;">Заголовок реализованного проекта №1</h2>
+          <p style="color:var(--text-muted); margin-bottom:24px;">Текстовый блок-заглушка для описания проектного
+            решения, сочетания фактур и перечня позиций из каталога салона.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm"
+              onclick="addProjectKit(['PL-01', 'OB-01', 'LM-01'])">Добавить набор в корзину</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchView('catalog', 'all')">Перейти в
+              каталог</button>
+          </div>
+        </div>
+      </article>
+      <article class="project-row">
+        <div class="project-row__img">
+          <div class="stub-box">Место для фотографии проекта №2<br>(Соотношение сторон 16:10 • Шаблон)</div>
+        </div>
+        <div class="project-row__body">
+          <span class="section-kicker">МАКЕТ КАРТОЧКИ №02 • ПОРТФОЛИО САЛОНА</span>
+          <h2 style="margin-bottom:16px;">Заголовок реализованного проекта №2</h2>
+          <p style="color:var(--text-muted); margin-bottom:24px;">Текстовый блок-заглушка для описания проектного
+            решения, сочетания фактур и перечня позиций из каталога салона.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="addProjectKit(['KV-01', 'HM-01'])">Добавить
+              набор в корзину</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openProduct('PL-01')">Открыть карточку
+              позиции</button>
+          </div>
+        </div>
+      </article>
+      <article class="project-row">
+        <div class="project-row__img">
+          <div class="stub-box">Место для фотографии проекта №3<br>(Соотношение сторон 16:10 • Шаблон)</div>
+        </div>
+        <div class="project-row__body">
+          <span class="section-kicker">МАКЕТ КАРТОЧКИ №03 • ПОРТФОЛИО САЛОНА</span>
+          <h2 style="margin-bottom:16px;">Заголовок реализованного проекта №3</h2>
+          <p style="color:var(--text-muted); margin-bottom:24px;">Текстовый блок-заглушка для описания проектного
+            решения, сочетания фактур и перечня позиций из каталога салона.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="addProjectKit(['PL-02', 'OB-02'])">Добавить
+              набор в корзину</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchView('catalog', 'all')">Перейти в
+              каталог</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="view-novelties" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> /
+          <span>Новинки</span>
+        </div>
+        <h1>Новые коллекции сезона</h1>
+        <p class="section-desc">Демонстрационная подборка позиций с отметкой «Новинка» для проверки сетки раздела.</p>
+      </div>
+    </div>
+    <div class="container" style="padding:56px 32px 96px;">
+      <div class="prod-grid prod-grid-4" id="noveltiesGrid"></div>
+    </div>
+  </section>
+
+  <section id="view-promos" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> /
+          <span>Акции</span>
+        </div>
+        <h1>Специальные предложения</h1>
+      </div>
+    </div>
+    <div class="container promo-grid">
+      <div class="info-card">
+        <div>
+          <span class="section-kicker">СПЕЦПРЕДЛОЖЕНИЕ №01 • ШАБЛОН</span>
+          <h2 style="margin-bottom:14px;">Заголовок акции или сервисного условия №1</h2>
+          <p style="color:var(--text-muted); margin-bottom:24px;">Место для описания условий акции, сроков проведения и
+            перечня участвующих категорий каталога.</p>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" onclick="switchView('catalog', 'all')">Перейти в
+          каталог</button>
+      </div>
+      <div class="info-card">
+        <div>
+          <span class="section-kicker">СПЕЦПРЕДЛОЖЕНИЕ №02 • ШАБЛОН</span>
+          <h2 style="margin-bottom:14px;">Заголовок акции или сервисного условия №2</h2>
+          <p style="color:var(--text-muted); margin-bottom:24px;">Место для описания условий акции, сроков проведения и
+            перечня участвующих категорий каталога.</p>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" onclick="switchView('catalog', 'all')">Перейти в
+          каталог</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-news" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> /
+          <span>Новости</span>
+        </div>
+        <h1>Новости и события шоурума</h1>
+        <p class="section-desc">Сетка новостных публикаций с зарезервированным местом под иллюстрации.</p>
+      </div>
+    </div>
+    <div class="container news-grid" id="newsGrid"></div>
+  </section>
+
+  <section id="view-about" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> / <span>О
+            компании</span></div>
+        <h1>О салоне «Пространство»</h1>
+      </div>
+    </div>
+    <div class="container about-grid">
+      <div>
+        <h2 style="margin-bottom:20px;">Комплектация интерьеров в Ростове-на-Дону с 2016 года</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">«Пространство» — это интерьерный салон, где собраны
+          проверенные коллекции плитки, керамогранита, дизайнерских обоев, кварцвинила и ламината.</p>
+        <p style="color:var(--text-muted); margin-bottom:24px;">Текстовый блок-заглушка для подробной презентации
+          компании, условий сотрудничества с дизайнерами и преимуществ шоурума.</p>
+        <div class="about-metrics">
+          <div class="metric-box">
+            <div style="font-family:var(--font-display); font-size:28px;">450 м²</div>
+            <div style="font-size:13px; color:var(--text-muted);">площадь экспозиции на Сиверса, 23</div>
+          </div>
+          <div class="metric-box">
+            <div style="font-family:var(--font-display); font-size:28px;">1 200+</div>
+            <div style="font-size:13px; color:var(--text-muted);">позиций в наличии и под заказ</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border-dark); overflow:hidden; min-height:360px;">
+        <div class="stub-box">Место для фотографии интерьера шоурума<br>(Пропорции 4:3 • Учебный макет)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-contacts" class="view-section">
+    <div class="page-top">
+      <div class="container">
+        <div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView('home')">Главная</span> /
+          <span>Контакты</span>
+        </div>
+        <h1>Контакты и схема проезда</h1>
+        <p class="section-desc">Адрес салона, режим работы, прямые контакты менеджеров и форма обратной связи.</p>
+      </div>
+    </div>
+    <div class="container contacts-grid">
+      <div class="contacts-info">
+        <div class="contact-block">
+          <div class="contact-label">Адрес шоурума</div>
+          <div class="contact-val">г. Ростов-на-Дону, просп. Сиверса, 23</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Телефон отдела продаж</div>
+          <div class="contact-val"><a href="tel:+79185882086">+7 (918) 588-20-86</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Электронная почта</div>
+          <div class="contact-val"><a href="mailto:space761@yandex.ru">space761@yandex.ru</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Режим работы</div>
+          <div class="contact-val">Ежедневно с 10:00 до 19:00</div>
+        </div>
+        <div style="height:220px; border:1px solid var(--border-dark);">
+          <div class="stub-box">Место для виджета интерактивной карты<br>(Яндекс.Карты • просп. Сиверса, 23)</div>
+        </div>
+      </div>
+
+      <div class="contacts-form-box">
+        <h2 style="margin-bottom:12px;">Обратная связь</h2>
+        <p style="color:var(--text-muted); font-size:14px; margin-bottom:24px;">Оставьте контактные данные — менеджер
+          салона проконсультирует по наличию и расчёту материалов.</p>
+        <input type="text" class="input-field" placeholder="Ваше имя" style="margin-bottom:12px;">
+        <input type="tel" class="input-field" placeholder="+7 (___) ___-__-__" oninput="formatPhone(this)"
+          style="margin-bottom:12px;">
+        <textarea class="input-field" rows="4" placeholder="Текст обращения или артикулы из каталога"
+          style="margin-bottom:16px; resize:vertical;"></textarea>
+        <button type="button" class="btn btn-accent" style="width:100%;"
+          onclick="alert('Демо-отправка формы выполнена успешно!')">Отправить сообщение</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-product" class="view-section">
+    <div class="container" id="productDetailContainer"></div>
+  </section>
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3>Ваша корзина</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="toggleCart(false)">Закрыть</button>
+    </div>
+    <div class="cart-items" id="cartItemsList"></div>
+    <div style="border-top:1px solid var(--border-dark); padding-top:20px;">
+      <div
+        style="display:flex; justify-content:space-between; font-family:var(--font-display); font-size:20px; margin-bottom:16px;">
+        <span>Итого:</span>
+        <span id="cartTotalSum">0 ₽</span>
+      </div>
+      <input type="text" id="clientName" class="input-field" placeholder="Ваше имя (необязательно)"
+        style="margin-bottom:10px;">
+      <input type="tel" id="clientPhone" class="input-field" placeholder="+7 (___) ___-__-__"
+        oninput="formatPhone(this)" style="margin-bottom:10px;">
+      <input type="text" id="clientNote" class="input-field" placeholder="Комментарий к заказу"
+        style="margin-bottom:12px;">
+      <button type="button" class="btn btn-accent" style="width:100%" onclick="submitOrder()">Оформить заказ без
+        предоплаты</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo brand-logo--invert" onclick="switchView('home')">
+            <img src="img/logo.svg" alt="ПРОСТРАНСТВО">
+          </div>
+          <p style="color:rgba(250,249,245,0.65); font-size:14px; margin-top:20px; line-height:1.6;">Салон плитки,
+            керамогранита, обоев и напольных покрытий. Комплектация частных и коммерческих интерьеров.</p>
+        </div>
+        <div>
+          <div class="footer-head">Каталог</div>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="switchView('catalog', 'plitka')">Плитка и керамогранит</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('catalog', 'oboi')">Дизайнерские обои</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('catalog', 'kvarcvinil')">Кварцвинил SPC</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('catalog', 'laminat')">Ламинат</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-head">Навигация</div>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="switchView('projects')">Проекты</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('novelties')">Новинки</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('promos')">Акции</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('news')">Новости</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('about')">О компании</a></li>
+            <li><a href="javascript:void(0)" onclick="switchView('contacts')">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-head">Контакты шоурума</div>
+          <ul class="footer-links">
+            <li><a href="tel:+79185882086">+7 (918) 588-20-86</a></li>
+            <li>г. Ростов-на-Дону, просп. Сиверса, 23</li>
+            <li>Ежедневно с 10:00 до 19:00</li>
+            <li><a href="mailto:space761@yandex.ru">space761@yandex.ru</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        <span>© 2026 ПРОСТРАНСТВО. Все права защищены.</span>
+        <button type="button" class="btn btn-outline-light btn-sm"
+          onclick="window.scrollTo({top:0, behavior:'smooth'})">Наверх ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ALL_BRANDS = [
+      'ACCENTO', 'ARCADIA CERAMICA', 'BLUMARINE', 'CREANZA', 'DECORI-DECORI',
+      'DOLCE&GABBANA', 'EGGER', 'EMILIANA PARATI', 'FARGO', 'FIRST FLOOR',
+      'G.F.FERRE', 'ICON FLOOR', 'JOSS BEAUMONT', 'KASTAMONU', 'MAKARIO',
+      'PALITRA FAMILY', 'PALITRA HOME', 'PALITRA LIFE', 'PALITRA PLANET',
+      'PALITRA PRESTIGE', 'PALITRA PRO', 'PALITRA STYLE', 'PALITRA TREND', 'PRIMA ITALIANA'
+    ];
+
+    const STUB_SPECS = {
+      'Параметр №1': 'Типовое значение характеристики',
+      'Параметр №2': 'Типовое значение характеристики',
+      'Производитель': 'Фабрика из каталога',
+      'Норма отгрузки': '1.44 м² (1 упаковка)'
+    };
+
+    const CATEGORIES = [
+      { code: 'plitka', prefix: 'PL', name: 'Плитка и керамогранит', unit: 'м²' },
+      { code: 'oboi', prefix: 'OB', name: 'Дизайнерские обои', unit: 'рулон' },
+      { code: 'laminat', prefix: 'LM', name: 'Ламинат', unit: 'м²' },
+      { code: 'kvarcvinil', prefix: 'KV', name: 'Кварцвинил SPC', unit: 'м²' },
+      { code: 'himiya', prefix: 'HM', name: 'Подложка и химия', unit: 'шт' }
+    ];
+
+    const PRODUCTS = [];
+    CATEGORIES.forEach(c => {
+      for (let i = 1; i <= 20; i++) {
+        const num = String(i).padStart(2, '0');
+        PRODUCTS.push({
+          id: c.prefix + '-' + num,
+          cat: c.code,
+          catName: c.name,
+          brand: 'БРЕНД КАТАЛОГА',
+          name: 'Типовая позиция каталога №' + num + ' (' + c.name.toLowerCase() + ')',
+          price: 2490,
+          unit: c.unit,
+          pack: 1.44,
+          stock: true,
+          isNew: i <= 4,
+          badge: i <= 2 ? 'ШАБЛОН' : '',
+          specs: STUB_SPECS
+        });
+      }
+    });
+
+    const NEWS_ITEMS = [
+      { date: '23.12.2026 • РАЗДЕЛ НОВОСТЕЙ', title: 'Заголовок новостной публикации №1 (макет)', text: 'Текстовый блок-заглушка для анонса поступления новых коллекций или событий салона. Заполняется при сдаче сайта.' },
+      { date: '23.12.2026 • РАЗДЕЛ НОВОСТЕЙ', title: 'Заголовок новостной публикации №2 (макет)', text: 'Текстовый блок-заглушка для анонса поступления новых коллекций или событий салона. Заполняется при сдаче сайта.' },
+      { date: '23.12.2026 • РАЗДЕЛ НОВОСТЕЙ', title: 'Заголовок новостной публикации №3 (макет)', text: 'Текстовый блок-заглушка для анонса поступления новых коллекций или событий салона. Заполняется при сдаче сайта.' },
+      { date: '23.12.2026 • РАЗДЕЛ НОВОСТЕЙ', title: 'Заголовок новостной публикации №4 (макет)', text: 'Текстовый блок-заглушка для анонса поступления новых коллекций или событий салона. Заполняется при сдаче сайта.' },
+      { date: '23.12.2026 • РАЗДЕЛ НОВОСТЕЙ', title: 'Заголовок новостной публикации №5 (макет)', text: 'Текстовый блок-заглушка для анонса поступления новых коллекций или событий салона. Заполняется при сдаче сайта.' },
+      { date: '23.12.2026 • РАЗДЕЛ НОВОСТЕЙ', title: 'Заголовок новостной публикации №6 (макет)', text: 'Текстовый блок-заглушка для анонса поступления новых коллекций или событий салона. Заполняется при сдаче сайта.' }
+    ]; let activeCat = 'all';
+    let cart = JSON.parse(localStorage.getItem('space_cart') || '[]');
+    let tickerPos = 0, tickerSpeed = 0.7, targetTickerSpeed = 0.7;
+
+    function initCustomCursor() {
+      const dot = document.getElementById('cursorDot');
+      const box = document.getElementById('cursorBox');
+      let mx = -100, my = -100, bx = -100, by = -100;
+      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+      document.addEventListener('mouseover', e => { if (e.target.closest('button, a, .bento-card, .prod-card__img, .prod-card__title, .brand-logo, .filter-label, input, select, textarea')) box.classList.add('hover'); else box.classList.remove('hover'); });
+      function loopCursor() { bx += (mx - bx) * 0.16; by += (my - by) * 0.16; box.style.left = bx + 'px'; box.style.top = by + 'px'; requestAnimationFrame(loopCursor); }
+      requestAnimationFrame(loopCursor);
+    }
+
+    function initSmoothTicker() {
+      const track = document.getElementById('brandsTickerTrack');
+      const bar = document.getElementById('tickerBar');
+      const doubled = [...ALL_BRANDS, ...ALL_BRANDS];
+      track.innerHTML = doubled.map(b => '<button type="button" class="ticker-brand" onclick="switchView(\'catalog\', \'all\')"><span>' + b + '</span><span class="t-arrow">↗</span></button><span class="ticker-dot">•</span>').join('');
+      bar.addEventListener('mouseenter', () => { targetTickerSpeed = 0; });
+      bar.addEventListener('mouseleave', () => { targetTickerSpeed = 0.7; });
+      function animateTicker() {
+        tickerSpeed += (targetTickerSpeed - tickerSpeed) * 0.018;
+        tickerPos -= tickerSpeed;
+        const halfWidth = track.scrollWidth / 2;
+        if (halfWidth > 0 && Math.abs(tickerPos) >= halfWidth) tickerPos += halfWidth;
+        track.style.transform = 'translate3d(' + tickerPos + 'px, 0, 0)';
+        requestAnimationFrame(animateTicker);
+      }
+      requestAnimationFrame(animateTicker);
+      document.getElementById('brandFilterList').innerHTML = ALL_BRANDS.map(b => '<label class="filter-label"><input type="checkbox" class="brand-cb" value="' + b + '" onchange="renderCatalog()"><span>' + b + '</span></label>').join('');
+    }
+
+    function resetBrands() {
+      document.querySelectorAll('.brand-cb').forEach(cb => cb.checked = false);
+      renderCatalog();
+    }
+
+    function createCardHTML(p) {
+      const badge = p.badge ? '<span class="prod-badge">' + p.badge + '</span>' : '';
+      return '<article class="prod-card"><div class="prod-card__img" onclick="openProduct(\'' + p.id + '\')">' + badge + '<div class="stub-box"><br></div></div><div class="prod-card__body"><div class="prod-card__top"><span>' + p.brand + ' • ' + p.id + '</span><span>В наличии</span></div><div class="prod-card__title" onclick="openProduct(\'' + p.id + '\')">' + p.name + '</div><div class="prod-card__bottom"><div class="prod-price">' + p.price.toLocaleString('ru-RU') + ' ₽ <span>/ ' + p.unit + '</span></div><button type="button" class="btn btn-accent btn-sm" onclick="addToCart(\'' + p.id + '\', 1)">В корзину</button></div></div></article>';
+    }
+
+    function renderNews() {
+      document.getElementById('newsGrid').innerHTML = NEWS_ITEMS.map((n, idx) => '<article class="news-card"><div class="news-card__img"><div class="stub-box">Место для фото к новости №' + (idx + 1) + '<br>(Соотношение сторон 16:9 • Шаблон)</div></div><div class="news-card__body"><div><span class="section-kicker">' + n.date + '</span><h3 style="font-size:21px; margin-bottom:12px;">' + n.title + '</h3><p style="color:var(--text-muted); margin-bottom:20px; font-size:14px;">' + n.text + '</p></div><button type="button" class="btn btn-outline btn-sm" onclick="switchView(\'catalog\', \'all\')">Перейти в каталог</button></div></article>').join('');
+    }
+
+    function renderFeatured(cat, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('#featuredTabs .f-tab').forEach(t => t.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const list = cat === 'all' ? [PRODUCTS[0], PRODUCTS[20], PRODUCTS[40], PRODUCTS[60]] : PRODUCTS.filter(p => cat === 'laminat' ? (p.cat === 'laminat' || p.cat === 'kvarcvinil') : p.cat === cat).slice(0, 4);
+      document.getElementById('homeFeaturedGrid').innerHTML = list.map(createCardHTML).join('');
+    } function switchView(view, cat = 'all') {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + view).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === view));
+      updateHeaderStyle();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'catalog') filterByCat(cat);
+      if (view === 'novelties') document.getElementById('noveltiesGrid').innerHTML = PRODUCTS.filter(p => p.isNew).map(createCardHTML).join('');
+      if (view === 'news') renderNews();
+    }
+
+    function filterByCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+      const sort = document.getElementById('sortSelect')?.value || 'default';
+      let list = PRODUCTS.filter(p => {
+        if (activeCat !== 'all' && p.cat !== activeCat) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      document.getElementById('catalogCounter').textContent = 'ПОКАЗАНО ПОЗИЦИЙ В МАКЕТЕ: ' + list.length;
+      document.getElementById('catalogGrid').innerHTML = list.map(createCardHTML).join('');
+    }
+
+    function openProduct(id) {
+      const p = PRODUCTS.find(item => item.id === id) || PRODUCTS[0];
+      const specsHTML = Object.entries(p.specs).map(([k, v]) => '<div class="spec-row"><span>' + k + '</span><strong>' + v + '</strong></div>').join('');
+      document.getElementById('productDetailContainer').innerHTML = '<div class="product-detail-grid"><div class="detail-gallery"><div class="stub-box">Место для крупного фото текстуры материала<br>(Пропорции 4:3 • Учебный прототип)</div></div><div class="detail-sticky"><div class="breadcrumbs"><span style="cursor:pointer" onclick="switchView(\'home\')">Главная</span> / <span style="cursor:pointer" onclick="switchView(\'catalog\', \'' + p.cat + '\')">' + p.catName + '</span></div><div style="font-family:var(--font-tech); color:var(--text-muted); font-size:13px; margin-bottom:8px;">' + p.brand + ' • Артикул ' + p.id + '</div><h2>' + p.name + '</h2><div class="detail-price">' + p.price.toLocaleString('ru-RU') + ' ₽ <span style="font-size:16px; color:var(--text-muted); font-family:var(--font-sans);">/ ' + p.unit + '</span></div><div class="calc-box"><strong style="font-size:14px;">Калькулятор расхода (с запасом 10%)</strong><div class="calc-row"><input type="number" id="areaInput" class="input-field" placeholder="Площадь расчёта, м²" min="1" oninput="calcPacks(\'' + p.id + '\', ' + p.pack + ', ' + p.price + ')"><button type="button" class="btn btn-dark btn-sm" id="addCalcBtn" onclick="addToCart(\'' + p.id + '\', 1)">В корзину</button></div><div id="calcResult" style="font-size:13px; margin-top:10px; color:var(--text-dark);">Введите площадь, чтобы рассчитать упаковки</div></div><div class="specs-list">' + specsHTML + '</div></div></div>';
+      switchView('product');
+    }
+
+    function calcPacks(id, packArea, price) {
+      const area = parseFloat(document.getElementById('areaInput').value);
+      const res = document.getElementById('calcResult');
+      const btn = document.getElementById('addCalcBtn');
+      if (!area || area <= 0) {
+        res.textContent = 'Введите площадь, чтобы рассчитать упаковки';
+        btn.onclick = () => addToCart(id, 1);
+        return;
+      }
+      const packs = Math.ceil((area * 1.1) / packArea);
+      const exactQty = +(packs * packArea).toFixed(2);
+      const sum = Math.round(exactQty * price);
+      res.innerHTML = 'Нужно: <strong>' + packs + ' уп.</strong> (' + exactQty + ' м²) ≈ <strong>' + sum.toLocaleString('ru-RU') + ' ₽</strong>';
+      btn.onclick = () => addToCart(id, packs);
+    }
+
+    function addProjectKit(ids) {
+      ids.forEach(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (p) {
+          const existing = cart.find(c => c.id === p.id);
+          if (existing) existing.qty += 1;
+          else cart.push({ id: p.id, name: p.name, price: p.price, unit: p.unit, qty: 1 });
+        }
+      });
+      saveCart();
+      toggleCart(true);
+    }
+
+    function addToCart(id, qty) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const existing = cart.find(c => c.id === p.id);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: p.id, name: p.name, price: p.price, unit: p.unit, qty });
+      saveCart();
+      toggleCart(true);
+    }
+
+    function removeFromCart(id) { cart = cart.filter(c => c.id !== id); saveCart(); }
+
+    function saveCart() {
+      localStorage.setItem('space_cart', JSON.stringify(cart));
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartTotalSum').textContent = total.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('cartItemsList').innerHTML = cart.length ? cart.map(i => '<div class="cart-item"><div class="stub-box" style="width:64px; height:64px; flex-shrink:0; font-size:9px; padding:4px;">Фото<br>позиции</div><div style="flex-grow:1"><div style="font-weight:600; font-size:14px;">' + i.name + '</div><div style="font-size:13px; color:var(--text-muted);">' + i.qty + ' ' + i.unit + ' × ' + i.price.toLocaleString('ru-RU') + ' ₽</div></div><button type="button" class="btn btn-outline btn-sm" onclick="removeFromCart(\'' + i.id + '\')">×</button></div>').join('') : '<p style="color:var(--text-muted)">Корзина пока пуста</p>';
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartDrawer').classList.toggle('open', open);
+      document.getElementById('cartBackdrop').classList.toggle('open', open);
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('burgerBtn');
+      const isOpen = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+      menu.classList.toggle('open', isOpen);
+      btn.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function mobileNav(view, cat = 'all') {
+      toggleMobileMenu(false);
+      switchView(view, cat);
+    }
+
+    function formatPhone(input) {
+      let d = input.value.replace(/\D/g, '');
+      if (!d) { input.value = ''; return; }
+      if (d[0] === '8') d = '7' + d.slice(1);
+      if (d[0] !== '7') d = '7' + d;
+      let res = '+7';
+      if (d.length > 1) res += ' (' + d.slice(1, 4);
+      if (d.length >= 4) res += ') ' + d.slice(4, 7);
+      if (d.length >= 7) res += '-' + d.slice(7, 9);
+      if (d.length >= 9) res += '-' + d.slice(9, 11);
+      input.value = res;
+    }
+
+    function submitOrder() {
+      const phone = document.getElementById('clientPhone').value.trim();
+      if (!cart.length) return alert('Добавьте позиции в корзину');
+      if (phone.replace(/\D/g, '').length < 11) return alert('Укажите корректный номер телефона');
+      alert('Демо-заявка сформирована! (Режим презентации для производственной практики)');
+      cart = [];
+      saveCart();
+      toggleCart(false);
+    }
+
+    function updateHeaderStyle() {
+      const header = document.getElementById('siteHeader');
+      const isHome = document.getElementById('view-home').classList.contains('active');
+      header.classList.toggle('hidden-top', window.innerWidth > 1024 && isHome && window.scrollY < 100);
+    }
+
+    window.addEventListener('scroll', updateHeaderStyle);
+    window.addEventListener('resize', updateHeaderStyle);
+    const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    initCustomCursor();
+    initSmoothTicker();
+    updateHeaderStyle();
+    renderFeatured('all');
+    renderNews();
+    saveCart();
+    function updateHeaderStyle() {
+      const header = document.getElementById('siteHeader');
+      const isHome = document.getElementById('view-home').classList.contains('active');
+      const scrollY = window.scrollY;
+      header.classList.toggle('hidden-top', window.innerWidth > 1024 && isHome && scrollY < 100);
+
+      const heroBg = document.querySelector('.hero-bg');
+      if (heroBg && isHome && scrollY < window.innerHeight * 1.2) {
+        heroBg.style.transform = 'translate3d(0, ' + (scrollY * 0.35) + 'px, 0) scale(1.12)';
+      }
+    }
+
+  </script>
+</body>
+
+</html>
