@@ -1,18 +1,21 @@
 @import url('https://googleapis.com');
 
 @font-face {
-    font-family: 'Prosto One';
-    src: url('fonts/Prosto.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'Prosto One';
+  src: url('fonts/Prosto.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Gearz';
-    src: url('fonts/Gearz-Regular.otf') format('opentype');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'Gearz';
+  src: url('fonts/Gearz-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
+
 
 :root {
     --bg-page: #FAF9F5;
