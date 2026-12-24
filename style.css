@@ -1820,3 +1820,154 @@ img {
 .calc-box::before {
     opacity: 1 !important;
 }
+/* Полная адаптация под мобильные экраны (Android / iOS) */
+@media screen and (max-width: 768px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  .container {
+    padding: 0 16px !important;
+    width: 100% !important;
+  }
+
+  /* Шапка и логотип на телефоне */
+  .header-inner {
+    height: 68px !important;
+    gap: 10px !important;
+  }
+  .mobile-menu {
+    top: 68px !important;
+  }
+  .brand-logo {
+    height: 36px !important;
+    max-width: calc(100vw - 135px) !important;
+  }
+  .brand-logo img {
+    height: 36px !important;
+    max-width: 100% !important;
+  }
+  .header-right {
+    gap: 8px !important;
+  }
+  .cart-btn {
+    padding: 8px 10px !important;
+  }
+  .cart-btn span:first-child {
+    display: none !important;
+  }
+  .burger-btn {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  /* Первый экран */
+  .hero-screen {
+    padding: 92px 0 48px !important;
+    min-height: auto !important;
+  }
+  .hero-inner {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+  .hero-title {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+  .hero-lead {
+    font-size: 14px !important;
+    margin-bottom: 24px !important;
+  }
+  .hero-btns {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .hero-btns .btn {
+    width: 100% !important;
+  }
+  .hero-stats {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 18px !important;
+    gap: 16px !important;
+  }
+  .stat-num {
+    font-size: 20px !important;
+  }
+
+  /* Секции и Bento-карточки разделов каталога (исправление узких полосок) */
+  .section {
+    padding: 48px 0 !important;
+  }
+  .section-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    margin-bottom: 24px !important;
+  }
+  .section-head h2 {
+    font-size: 24px !important;
+  }
+  .bento-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  .bento-card,
+  .bento-card:nth-child(n) {
+    width: 100% !important;
+    min-height: 170px !important;
+    padding: 20px !important;
+  }
+  .bento-card h3 {
+    font-size: 18px !important;
+    word-break: break-word !important;
+  }
+
+  /* Сетки товаров, проектов, новостей, контактов и футера */
+  .prod-grid,
+  .prod-grid-4,
+  .promo-grid,
+  .news-grid,
+  .footer-grid,
+  .about-metrics,
+  .catalog-layout,
+  .product-detail-grid,
+  .project-row,
+  .about-grid,
+  .contacts-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .page-top {
+    padding: 92px 0 28px !important;
+  }
+  .page-top h1 {
+    font-size: 26px !important;
+  }
+  .filter-panel {
+    position: static !important;
+  }
+  .project-row__img {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-dark) !important;
+  }
+  .project-row__body,
+  .info-card,
+  .news-card__body,
+  .contacts-info,
+  .contacts-form-box,
+  .detail-sticky,
+  .cart-drawer {
+    padding: 20px !important;
+  }
+  .calc-row {
+    flex-direction: column !important;
+  }
+  .footer-copy {
+    flex-direction: column !important;
+    gap: 14px !important;
+    text-align: center !important;
+  }
+}
