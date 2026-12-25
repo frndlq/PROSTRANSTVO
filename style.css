@@ -5,6 +5,15 @@ font-family: 'Prosto One', sans-serif;
 @import url('https://fonts.googleapis.com/css2?family=Prosto+One&display=swap');
 
 @font-face {
+    font-family: 'Prosto One';
+    /* Убедись, что регистр букв 1 в 1 как на GitHub! */
+    src: url('./fonts/ProstoOne-Regular.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
   font-family: 'Gearz';
   src: url('fonts/Gearz-Regular.otf') format('opentype');
   font-weight: 400;
