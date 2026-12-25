@@ -1,11 +1,6 @@
 @import url('https://googleapis.com');
 
-@font-face {
-  font-family: 'Prosto One';
-  src: url('fonts/ProstoOne-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-display: swap;
-}
+font-family: 'Prosto One', sans-serif;
 
 @import url('https://fonts.googleapis.com/css2?family=Prosto+One&display=swap');
 
